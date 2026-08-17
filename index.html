@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DARK STORE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Courier New', Courier, monospace, sans-serif;
+        }
+
+        body {
+            background: #000000;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- 1. ANIMACIÓN DE FONDO (Líneas / Rayos de Luz) --- */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle, #151518 0%, #000000 100%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(10, 10, 10, 0.75);
+            backdrop-filter: blur(8px); /* Efecto cristal traslúcido */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
+            border-radius: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- 2. ANIMACIÓN EN EL LOGO (Pulso suave) --- */
+        .logo-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #555555;
+            margin-bottom: 20px;
+            animation: float 4s ease-in-out infinite, glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 10px rgba(255, 255, 255, 0.2); }
+            to { box-shadow: 0 0 22px rgba(255, 255, 255, 0.6); }
+        }
+
+        /* --- 3. ANIMACIÓN DE TEXTO (Efecto Resplandor / Glitch) --- */
+        .title-anim {
+            font-size: 0.85rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            color: #aaaaaa;
+            animation: textGlow 2s infinite alternate;
+        }
+
+        @keyframes textGlow {
+            0% { text-shadow: 0 0 5px rgba(255,255,255,0.2), 0 0 10px rgba(255,255,255,0.1); }
+            100% { text-shadow: 0 0 15px rgba(255,255,255,0.8), 0 0 25px rgba(255,255,255,0.4); }
+        }
+
+        /* Texto con cursor parpadeante tipo máquina de escribir */
+        h1.typewriter {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: 4px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            display: inline-block;
+            border-right: 2px solid #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            animation: typing 3.5s steps(30, end) infinite, blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            0%, 100% { width: 0; }
+            50%, 90% { width: 100%; }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #ffffff; }
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* --- 4. ANIMACIÓN EN LOS BOTONES --- */
+        .link-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(18, 18, 20, 0.8);
+            color: #e0e0e0;
+            text-decoration: none;
+            padding: 16px 20px;
+            border-radius: 6px;
+            border: 1px solid #282828;
+            font-size: 0.95rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-card:hover {
+            background: #ffffff;
+            color: #000000;
+            border-color: #ffffff;
+            transform: scale(1.03);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+        }
+
+        .link-card i { font-size: 1.2rem; width: 25px; }
+        .arrow-icon { font-size: 0.8rem; opacity: 0.6; }
+
+        .footer {
+            margin-top: 35px;
+            font-size: 0.75rem;
+            color: #555555;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Canvas para las partículas del fondo -->
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="container">
+        <img src="logo.png" alt="Dark Store Logo" class="logo-img">
+        
+        <div>
+            <h1 class="typewriter">DARK STORE</h1>
+        </div>
+        <p class="title-anim">TIENDA OFICIAL • ENLACES</p>
+
+        <div class="links">
+            <!-- 1. Discord Oficial -->
+            <a href="https://discord.gg/3DB9VsqSD9" target="_blank" class="link-card">
+                <i class="fab fa-discord"></i>
+                <span>Discord Oficial</span>
+                <i class="fas fa-chevron-right arrow-icon"></i>
+            </a>
+
+            <!-- 2. Bot de Compra -->
+            <a href="https://wa.me/message/6MHFUE3YQJVPD1" target="_blank" class="link-card">
+                <i class="fab fa-whatsapp"></i>
+                <span>Bot de Compra</span>
+                <i class="fas fa-chevron-right arrow-icon"></i>
+            </a>
+
+            <!-- 3. Grupo de Ventas -->
+            <a href="https://chat.whatsapp.com/D0tNfXEPI844v0qI9XJRLH" target="_blank" class="link-card">
+                <i class="fab fa-whatsapp"></i>
+                <span>Grupo de Ventas</span>
+                <i class="fas fa-chevron-right arrow-icon"></i>
+            </a>
+
+            <!-- 4. Canal de Actualizaciones -->
+            <a href="https://whatsapp.com/channel/0029Vb8dw4BCnA7q2Kii5C0N" target="_blank" class="link-card">
+                <i class="fab fa-whatsapp"></i>
+                <span>Canal de Actualizaciones</span>
+                <i class="fas fa-chevron-right arrow-icon"></i>
+            </a>
+
+            <!-- 5. Grupo Telegram -->
+            <a href="https://t.me/fluorite_iced" target="_blank" class="link-card">
+                <i class="fab fa-telegram"></i>
+                <span>Grupo Telegram</span>
+                <i class="fas fa-chevron-right arrow-icon"></i>
+            </a>
+
+            <!-- 6. TikTok -->
+            <a href="https://www.tiktok.com/@icedbann" target="_blank" class="link-card">
+                <i class="fab fa-tiktok"></i>
+                <span>TikTok</span>
+                <i class="fas fa-chevron-right arrow-icon"></i>
+            </a>
+
+            <!-- 7. YouTube -->
+            <a href="https://www.youtube.com/@iceedbanff" target="_blank" class="link-card">
+                <i class="fab fa-youtube"></i>
+                <span>YouTube</span>
+                <i class="fas fa-chevron-right arrow-icon"></i>
+            </a>
+        </div>
+
+        <div class="footer">
+            <p>© DARK STORE</p>
+        </div>
+    </div>
+
+    <!-- Script en JS para generar partículas flotantes en el fondo -->
+    <script>
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const particles = Array.from({ length: 60 }, () => ({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            size: Math.random() * 2 + 0.5,
+            speedY: (Math.random() - 0.5) * 0.6,
+            speedX: (Math.random() - 0.5) * 0.6,
+            opacity: Math.random()
+        }));
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.x += p.speedX;
+                p.y += p.speedY;
+
+                if (p.x < 0) p.x = canvas.width;
+                if (p.x > canvas.width) p.x = 0;
+                if (p.y < 0) p.y = canvas.height;
+                if (p.y > canvas.height) p.y = 0;
+
+                ctx.fillStyle = `rgba(255, 255, 255, ${p.opacity})`;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
